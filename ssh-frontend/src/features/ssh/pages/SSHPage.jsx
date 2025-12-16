@@ -7,11 +7,11 @@ export default function SSHPage() {
   const [ready, setReady] = useState(false);
 
   async function handleSubmit(data) {
-    const res = await fetch("http://localhost:4000/api/ssh/save", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(data),
-    });
+    const res = await fetch(`${import.meta.env.VITE_BACKEND_URL}/api/ssh/save`, {
+  method: "POST",
+  headers: { "Content-Type": "application/json" },
+  body: JSON.stringify(data),
+});
 
     const result = await res.json();
 
